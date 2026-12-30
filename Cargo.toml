@@ -1,0 +1,26 @@
+[package]
+name = "batteryhub-antigravity-quota"
+version = "0.1.0"
+edition = "2024"
+description = "BatteryHub add-on to monitor Google Antigravity model quotas on the Windows taskbar"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

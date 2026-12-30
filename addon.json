@@ -1,0 +1,74 @@
+{
+  "name": "Antigravity Quota",
+  "description": "Remaining Google Antigravity model quotas on your taskbar",
+  "icon": "E945",
+  "kind": "draw",
+  "run": ["batteryhub-antigravity-quota.exe"],
+  "files": [
+    "batteryhub-antigravity-quota.exe",
+    "lang/en.txt",
+    "lang/vi.txt"
+  ],
+  "offers": {
+    "settings": true,
+    "shortcuts": true,
+    "scroll": false,
+    "show": true,
+    "position": true,
+    "lock": true,
+    "hover": true,
+    "click": true,
+    "network": true
+  },
+  "actions": [
+    {
+      "command": "refresh",
+      "name": "Refresh quota"
+    }
+  ],
+  "settings": [
+    {
+      "kind": "cycle",
+      "key": "Display",
+      "glyph": "E90E",
+      "name": "On the taskbar",
+      "values": [0, 1, 2, 3],
+      "names": ["Lowest quota", "Gemini 5h", "Gemini weekly", "Each group"],
+      "default": 0
+    },
+    {
+      "kind": "cycle",
+      "key": "RefreshEvery",
+      "glyph": "E916",
+      "name": "Refresh every",
+      "values": [1, 2, 5, 10, 15, 30],
+      "suffix": " min",
+      "default": 5
+    },
+    {
+      "kind": "cycle",
+      "key": "LowAt",
+      "glyph": "E7BA",
+      "name": "Warn below",
+      "values": [10, 20, 30, 50],
+      "suffix": "%",
+      "default": 20
+    },
+    {
+      "kind": "toggle",
+      "key": "RedWhenLow",
+      "glyph": "E790",
+      "name": "Red when low",
+      "default": 1
+    }
+  ],
+  "note": "Requires Antigravity CLI (agy) signed in with your Google account.",
+  "widgets": [
+    {
+      "key": "quota",
+      "name": "Antigravity Quota",
+      "glyph": "E945",
+      "card": "quota"
+    }
+  ]
+}
