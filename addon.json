@@ -38,11 +38,11 @@
     },
     {
       "kind": "cycle",
-      "key": "RefreshEvery",
+      "key": "RefreshEverySec",
       "glyph": "E916",
       "name": "Refresh every",
-      "values": [1, 2, 5, 10, 15, 30],
-      "suffix": " min",
+      "values": [5, 10, 15, 30, 60, 300],
+      "names": ["Realtime (5 s)", "10 s", "15 s", "30 s", "1 min", "5 min"],
       "default": 5
     },
     {

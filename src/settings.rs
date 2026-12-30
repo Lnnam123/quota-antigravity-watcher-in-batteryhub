@@ -87,9 +87,9 @@ pub fn display_mode() -> DisplayMode {
     }
 }
 
-/// Polling interval in minutes (`RefreshEvery`, clamped to 1..=60).
-pub fn refresh_every_mins() -> u64 {
-    get_u32("RefreshEvery", 5).clamp(1, 60) as u64
+/// Polling interval in seconds (`RefreshEverySec`, default 5s realtime, clamped to 3..=3600).
+pub fn refresh_every_secs() -> u64 {
+    get_u32("RefreshEverySec", 5).clamp(3, 3600) as u64
 }
 
 /// Percentage threshold at or below which quota is considered low (`LowAt`).

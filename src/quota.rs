@@ -306,12 +306,15 @@ pub fn reset_text(bucket: &Bucket) -> String {
     let days = diff / 86_400;
     let hours = (diff % 86_400) / 3_600;
     let mins = (diff % 3_600) / 60;
+    let secs = diff % 60;
     let span = if days > 0 {
         format!("{days}d {hours}h")
     } else if hours > 0 {
         format!("{hours}h {mins}m")
+    } else if mins > 0 {
+        format!("{mins}m {secs:02}s")
     } else {
-        format!("{}m", mins.max(1))
+        format!("{secs}s")
     };
     trf("Resets in {t}", &[("t", &span)])
 }

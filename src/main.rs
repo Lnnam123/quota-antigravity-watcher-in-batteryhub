@@ -91,10 +91,22 @@ fn handle_draw(out: &Out, shared: &Arc<(Mutex<SharedState>, Condvar)>, rest: &st
 
     match view {
         2 => {
-            let (snap, look_gen) = {
-                let guard = shared.0.lock().unwrap_or_else(|e| e.into_inner());
-                (guard.snapshot.clone(), guard.look_gen)
+            let (snap, look_gen, should_wake) = {
+                let mut guard = shared.0.lock().unwrap_or_else(|e| e.into_inner());
+                // If user opens hover card and data is stale (> 5s) and not already syncing, trigger a live refresh.
+                let stale = guard
+                    .snapshot
+                    .fetched_at
+                    .is_some_and(|t| t.elapsed() >= Duration::from_secs(5));
+                let wake = stale && !guard.snapshot.loading && !guard.refresh_requested;
+                if wake {
+                    guard.refresh_requested = true;
+                }
+                (guard.snapshot.clone(), guard.look_gen, wake)
             };
+            if should_wake {
+                shared.1.notify_all();
+            }
             let parsed = parse_colors(colors_raw);
             let look = card::Look::new(&parsed, light, scale)
                 .unwrap_or_else(|| card::Look::fallback(light, scale));
@@ -106,7 +118,7 @@ fn handle_draw(out: &Out, shared: &Arc<(Mutex<SharedState>, Condvar)>, rest: &st
                         "drawn": key,
                         "w": c.w,
                         "h": c.h,
-                        "next": 0,
+                        "next": 1000,
                         "look": look_gen,
                         "areas": c.areas,
                         "backed": false
@@ -184,7 +196,7 @@ fn spawn_poller(shared: Arc<(Mutex<SharedState>, Condvar)>, out: Out) {
             }
             say(&out, &json!({ "redraw": true }));
 
-            let wait_dur = Duration::from_secs(settings::refresh_every_mins() * 60);
+            let wait_dur = Duration::from_secs(settings::refresh_every_secs());
             let deadline = Instant::now() + wait_dur;
             let mut guard = shared.0.lock().unwrap_or_else(|e| e.into_inner());
             while !guard.stop && !guard.refresh_requested {

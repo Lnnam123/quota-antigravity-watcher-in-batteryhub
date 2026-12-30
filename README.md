@@ -46,7 +46,7 @@ Copy-Item .\target\release\batteryhub-antigravity-quota.exe .\batteryhub-antigra
 1. Mở **BatteryHub** → mục **Add-ons** → tab **Unofficial**.
 2. Chọn **From a file...** và chọn file `addon.json` trong thư mục dự án.
 3. Xác nhận cảnh báo bảo mật của BatteryHub để cài đặt và bật add-on.
-4. Vào tab **Antigravity Quota** mới xuất hiện để tùy chỉnh chế độ hiển thị, chu kỳ làm mới (1–30 phút), ngưỡng cảnh báo và vị trí trên taskbar.
+4. Vào tab **Antigravity Quota** mới xuất hiện để tùy chỉnh chế độ hiển thị, chu kỳ làm mới (**Thời gian thực 5 giây** – 5 phút), ngưỡng cảnh báo và vị trí trên taskbar.
 
 > **Lưu ý khi cập nhật bản build mới:** Hãy tắt công tắc add-on trong BatteryHub trước khi chọn lại **From a file...**, vì Windows sẽ khóa file `.exe` đang chạy.
 

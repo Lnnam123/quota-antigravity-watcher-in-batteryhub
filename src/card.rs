@@ -391,16 +391,19 @@ pub fn card(name: &str, snap: &Snapshot, low_at: u32, t: &Look) -> Card {
         cv.blend(x, foot_rule, t.stroke, 128);
     }
 
-    let updated = if snap.loading {
+    let updated = if snap.loading && snap.fetched_at.is_none() {
         tr("Updating...")
     } else if let Some(at) = snap.fetched_at {
-        let mins = at.elapsed().as_secs() / 60;
-        let ago = if mins == 0 {
+        let secs = at.elapsed().as_secs();
+        let ago = if secs < 3 {
             tr("just now")
+        } else if secs < 60 {
+            trf("{n}s ago", &[("n", &secs.to_string())])
         } else {
-            trf("{n}m ago", &[("n", &mins.to_string())])
+            trf("{n}m ago", &[("n", &(secs / 60).to_string())])
         };
-        trf("Updated {t}", &[("t", &ago)])
+        let base = trf("Updated {t}", &[("t", &ago)]);
+        if snap.loading { format!("{base} \u{00b7} \u{2026}") } else { base }
     } else {
         tr("No quota data")
     };
