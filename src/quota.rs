@@ -164,18 +164,25 @@ impl Snapshot {
 
 /// Locates `agy.exe`, checking standard installation locations before falling back to `PATH`.
 fn find_agy() -> PathBuf {
+    if let Some(profile) = std::env::var_os("USERPROFILE") {
+        let base = PathBuf::from(&profile);
+        for candidate in [
+            base.join(".gemini").join("bin").join("agy.exe"),
+            base.join(".gemini").join("antigravity").join("bin").join("agy.exe"),
+        ] {
+            if candidate.is_file() {
+                return candidate;
+            }
+        }
+    }
     if let Some(local) = std::env::var_os("LOCALAPPDATA") {
         let candidate = PathBuf::from(local).join("agy").join("bin").join("agy.exe");
         if candidate.is_file() {
             return candidate;
         }
     }
-    if let Some(profile) = std::env::var_os("USERPROFILE") {
-        let candidate = PathBuf::from(profile)
-            .join(".gemini")
-            .join("antigravity")
-            .join("bin")
-            .join("agy.exe");
+    if let Some(roaming) = std::env::var_os("APPDATA") {
+        let candidate = PathBuf::from(roaming).join("Antigravity").join("bin").join("agy.exe");
         if candidate.is_file() {
             return candidate;
         }
@@ -206,12 +213,12 @@ fn run_agy(args: &[&str]) -> Result<String, String> {
     Ok(stdout)
 }
 
-/// Queries Antigravity quota using `agy -p /usage --output-format json`,
-/// falling back to `agy usage --json` for newer CLI versions if needed.
+/// Queries Antigravity quota using `agy usage --json` (fast direct subcommand in agy 1.5.22+),
+/// falling back to `agy -p /usage --output-format json` for older CLI versions.
 pub fn fetch() -> Result<Vec<Group>, String> {
-    match run_agy(&["-p", "/usage", "--output-format", "json"]).and_then(|s| parse_usage_json(&s)) {
+    match run_agy(&["usage", "--json"]).and_then(|s| parse_usage_json(&s)) {
         Ok(groups) => Ok(groups),
-        Err(first_err) => run_agy(&["usage", "--json"])
+        Err(first_err) => run_agy(&["-p", "/usage", "--output-format", "json"])
             .and_then(|s| parse_usage_json(&s))
             .map_err(|_| first_err),
     }
