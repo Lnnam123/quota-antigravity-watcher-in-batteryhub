@@ -2,6 +2,10 @@
 
 Tiện ích mở rộng (add-on) viết bằng **Rust** dành cho [BatteryHub](https://github.com/ferloom/Wireless-Device-Battery-Monitor), giúp theo dõi trực tiếp hạn mức (**quota**) các nhóm model Google Antigravity ngay trên thanh tác vụ Windows.
 
+<p align="center">
+  <img src="docs/preview.png" alt="Hover Card của Quota Antigravity trên BatteryHub" width="360">
+</p>
+
 ## Tính năng
 
 - **Hiển thị trực tiếp trên Taskbar** theo phong cách gốc của BatteryHub (vòng tròn tiến độ + phần trăm còn lại), hỗ trợ 4 chế độ hiển thị:
